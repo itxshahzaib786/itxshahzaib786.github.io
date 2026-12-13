@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio editor</title>
+<style>
+:root{--bg:#0B1017;--panel:#121A24;--line:#263241;--ink:#E8EEF5;--muted:#93A0B2;--a1:#3DD6E5;--a2:#6EF0B4;--bad:#FF6B6B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 80px}
+h1{font-size:1.5rem;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{font:600 .85rem system-ui,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--a1)}
+button.pri{border:0;color:#04161A;background:linear-gradient(90deg,var(--a1),var(--a2))}
+button.del{color:var(--bad)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button.on{border-color:var(--a1);color:var(--a1)}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+section.card h2{font-size:1.05rem;margin:0 0 12px}
+label{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+input,textarea,select{width:100%;background:#0B1017;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+textarea.ur{direction:rtl;font-size:1.15rem;line-height:2}
+small.h{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row button{padding:5px 10px}
+.msg{min-height:1.4em;margin-top:10px;font-size:.88rem}
+.ok{color:var(--a2)}.err{color:var(--bad)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{height:70px;border-radius:8px;border:1px solid var(--line)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portfolio editor</h1>
+  <p class="sub">Add a project, poem, certificate, skill or timeline entry. Then click <b>Download content.json</b> and upload that file to your website, replacing the old one.</p>
+
+  <div class="bar">
+    <button class="pri" id="dl" type="button">⬇ Download content.json</button>
+    <button id="openBtn" type="button">Open existing content.json</button>
+    <input id="openFile" class="hide" type="file" accept="application/json,.json">
+    <span id="status" class="msg" style="margin:0"></span>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panes"></div>
+</div>
+
+<script>
+(function(){
+  var C=null,$=function(s,c){return (c||document).querySelector(s)};
+  var TABS=[['project','Project'],['poem','Poem'],['cert','Certificate'],['learn','Learning'],['time','Timeline'],['skill','Skill'],['quote','Quote']];
+  var cur='project';
+
+  function status(t,bad){var s=$('#status');s.textContent=t;s.className='msg '+(bad?'err':'ok')}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+  function load(){
+    fetch('content.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){C=j;status('Loaded content.json');draw()}).catch(function(){status('Could not load content.json automatically. Click "Open existing content.json" and pick your file.',true)});
+  }
+  $('#openBtn').addEventListener('click',function(){$('#openFile').click()});
+  $('#openFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{C=JSON.parse(r.result);status('Loaded '+f.name);draw()}catch(x){status('That file is not valid JSON.',true)}};r.readAsText(f)});
+
+  $('#dl').addEventListener('click',function(){
+    if(!C){status('Load content.json first.',true);return}
+    var b=new Blob([JSON.stringify(C,null,1)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='content.json';document.body.appendChild(a);a.click();a.remove();
+    status('Downloaded. Upload this file to your website to publish the changes.');
+  });
+
+  function img2data(file){return new Promise(function(res,rej){
+    var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+      var m=1000,s=Math.min(1,m/im.width),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');c.width=w;c.height=h;
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+  function listBox(arr,label,after){
+    if(!arr||!arr.length)return '<p class="sub">Nothing yet.</p>';
+    return arr.map(function(it,i){return '<div class="row"><span class="t">'+esc(label(it))+'</span><button type="button" data-mv="-1" data-i="'+i+'">↑</button><button type="button" data-mv="1" data-i="'+i+'">↓</button><button class="del" type="button" data-rm="'+i+'">✕</button></div>'}).join('');
+  }
+  function bindList(arr,after){
+    document.querySelectorAll('[data-mv]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+ +b.dataset.mv;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;draw()}});
+    document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';setTimeout(function(){b.dataset.sure='';b.textContent='✕'},2500);return}arr.splice(+b.dataset.rm,1);draw()}});
+  }
+  function v(id){return ($('#'+id).value||'').trim()}
+  function need(ok,msg){if(!ok){status(msg,true);return false}return true}
+
+  function draw(){
+    var t=$('#tabs');t.innerHTML=TABS.map(function(x){return '<button type="button" class="'+(x[0]===cur?'on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>'}).join('');
+    t.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.tab;draw()}});
+    var p=$('#panes');if(!C){p.innerHTML='';return}
+    ({project:project,poem:poem,cert:cert,learn:learn,time:time,skill:skill,quote:quote})[cur](p);
+  }
+
+  function project(p){
+    p.innerHTML='<section class="card"><h2>Add a project</h2>'+
+    '<label>Title *</label><input id="pt"><label>Label (for example: Web application)</label><input id="pl">'+
+    '<label>Description *</label><textarea id="pd"></textarea>'+
+    '<label>Features (one per line, optional)</label><textarea id="pf"></textarea>'+
+    '<label>Technologies (comma separated)</label><input id="pe" placeholder="PHP, MySQL, JavaScript">'+
+    '<label>Buttons (one per line: Text | https://link | primary)</label><textarea id="pk" placeholder="GitHub repo | https://github.com/you/repo&#10;Live website | https://example.com | primary"></textarea>'+
+    '<label>Screenshots</label><select id="pg"><option value="wides">Wide screenshots (websites)</option><option value="phones">Phone screenshots</option></select>'+
+    '<input id="pi" type="file" accept="image/*" multiple style="margin-top:8px"><div class="thumbs" id="pth"></div>'+
+    '<label>Screenshot captions (one per line, same order, optional)</label><textarea id="pc"></textarea>'+
+    '<label>No screenshots? Pick an illustration</label><select id="pn"><option value="">None</option><option value="matrix">Matrix animation</option><option value="flow">Data flow diagram</option></select>'+
+    '<div style="margin-top:14px"><button class="pri" id="padd" type="button">Add project</button></div><div class="msg" id="pm"></div></section>'+
+    '<section class="card"><h2>Your projects</h2>'+listBox(C.projects,function(x){return x.title})+'</section>';
+    var files=[];
+    $('#pi').onchange=function(e){files=[].slice.call(e.target.files);$('#pth').innerHTML=files.map(function(f){return '<img src="'+URL.createObjectURL(f)+'" alt="">'}).join('')};
+    $('#padd').onclick=function(){
+      if(!need(v('pt'),'Title is required.')||!need(v('pd'),'Description is required.'))return;
+      var caps=$('#pc').value.split('\n'),links=v('pk')?$('#pk').value.split('\n').map(function(l){var a=l.split('|').map(function(x){return x.trim()});return a[0]&&a[1]?{text:a[0],url:a[1],primary:(a[2]||'').toLowerCase()==='primary'}:null}).filter(Boolean):[];
+      Promise.all(files.map(img2data)).then(function(d){
+        C.projects.push({title:v('pt'),label:v('pl'),desc:v('pd'),features:$('#pf').value.split('\n').map(function(x){return x.trim()}).filter(Boolean),tech:v('pe').split(',').map(function(x){return x.trim()}).filter(Boolean),links:links,
+          gallery:{layout:v('pg'),images:d.map(function(u,i){var c=(caps[i]||'').trim()||files[i].name.replace(/\.[^.]+$/,'');return {src:u,alt:v('pt')+' '+c,caption:c}})},illustration:d.length?'':v('pn')});
+        status('Project added. Remember to download content.json.');draw();
+      }).catch(function(){status('Could not read one of the images.',true)});
+    };
+    bindList(C.projects);
+  }
+  function poem(p){
+    p.innerHTML='<section class="card"><h2>Add a poem</h2><label>Urdu *</label><textarea id="uu" class="ur"></textarea><label>Roman Urdu (optional)</label><textarea id="ur"></textarea><label>English meaning (optional)</label><textarea id="ue"></textarea><div style="margin-top:14px"><button class="pri" id="add" type="button">Add poem</button></div></section><section class="card"><h2>Your poems</h2>'+listBox(C.poems,function(x){return x.ur.split('\n')[0]})+'</section>';
+    $('#add').onclick=function(){if(!need(v('uu'),'Urdu text is required.'))return;C.poems.push({ur:v('uu'),roman:v('ur'),en:v('ue')});status('Poem added. Remember to download content.json.');draw()};
+    bindList(C.poems);
+  }
+  function cert(p){
+    p.innerHTML='<section class="card"><h2>Add a certificate</h2><label>Title *</label><input id="ct"><label>Details (issuer, date)</label><textarea id="cd"></textarea><label>Certificate image *</label><input id="ci" type="file" accept="image/*"><div class="thumbs" id="cth"></div><div style="margin-top:14px"><button class="pri" id="add" type="button">Add certificate</button></div></section><section class="card"><h2>Your certificates</h2>'+listBox(C.certificates,function(x){return x.title})+'</section>';
+    var f=null;$('#ci').onchange=function(e){f=e.target.files[0];$('#cth').innerHTML=f?'<img src="'+URL.createObjectURL(f)+'" alt="">':''};
+    $('#add').onclick=function(){if(!need(v('ct'),'Title is required.')||!need(f,'Choose the certificate image.'))return;img2data(f).then(function(u){C.certificates.push({src:u,alt:v('ct')+' certificate',title:v('ct'),text:v('cd')});status('Certificate added. Remember to download content.json.');draw()})};
+    bindList(C.certificates);
+  }
+  function learn(p){
+    p.innerHTML='<section class="card"><h2>Add a learning source</h2><label>Short code (2 letters) *</label><input id="lc" maxlength="3"><label>Name *</label><input id="ln"><label>What you learn there</label><input id="ld"><div style="margin-top:14px"><button class="pri" id="add" type="button">Add</button></div></section><section class="card"><h2>Current list</h2>'+listBox(C.learning,function(x){return x.name})+'</section>';
+    $('#add').onclick=function(){if(!need(v('ln'),'Name is required.'))return;C.learning.push({code:(v('lc')||v('ln').slice(0,2)).toUpperCase(),name:v('ln'),desc:v('ld')});status('Added. Remember to download content.json.');draw()};
+    bindList(C.learning);
+  }
+  function time(p){
+    p.innerHTML='<section class="card"><h2>Add a timeline entry</h2><label>Column</label><select id="tc">'+C.journey.map(function(c,i){return '<option value="'+i+'">'+esc(c.title)+'</option>'}).join('')+'</select><label>When * (for example: Jan 2027)</label><input id="tw"><label>Title *</label><input id="tt"><label>Details</label><textarea id="tx"></textarea><div style="margin-top:14px"><button class="pri" id="add" type="button">Add entry</button></div></section>'+
+    C.journey.map(function(c,k){return '<section class="card"><h2>'+esc(c.title)+'</h2>'+listBox(c.items,function(x){return x.when+'  '+x.title})+'</section>'}).join('');
+    $('#add').onclick=function(){if(!need(v('tw'),'"When" is required.')||!need(v('tt'),'Title is required.'))return;C.journey[+v('tc')].items.push({when:v('tw'),title:v('tt'),text:v('tx')});status('Added. Remember to download content.json.');draw()};
+    /* each list binds separately */
+    var cards=document.querySelectorAll('#panes section.card');
+    C.journey.forEach(function(c,k){var box=cards[k+1];
+      box.querySelectorAll('[data-mv]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,j=i+ +b.dataset.mv,a=c.items;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;draw()}});
+      box.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';setTimeout(function(){b.dataset.sure='';b.textContent='✕'},2500);return}c.items.splice(+b.dataset.rm,1);draw()}});
+    });
+  }
+  function skill(p){
+    p.innerHTML='<section class="card"><h2>Add a skill</h2><label>Group</label><select id="sg">'+C.skills.map(function(g,i){return '<option value="'+i+'">'+esc(g.title)+'</option>'}).join('')+'<option value="new">+ New group</option></select><label>New group name (only if you chose New group)</label><input id="sn"><label>Skill *</label><input id="sk"><div style="margin-top:14px"><button class="pri" id="add" type="button">Add skill</button></div></section><section class="card"><h2>Groups</h2>'+C.skills.map(function(g){return '<div class="row"><span class="t"><b>'+esc(g.title)+'</b>: '+esc(g.items.join(', '))+'</span></div>'}).join('')+'<p class="sub">To remove a skill, edit content.json by hand.</p></section>';
+    $('#add').onclick=function(){if(!need(v('sk'),'Skill is required.'))return;var g=v('sg');if(g==='new'){if(!need(v('sn'),'Give the new group a name.'))return;C.skills.push({title:v('sn'),items:[v('sk')]})}else C.skills[+g].items.push(v('sk'));status('Added. Remember to download content.json.');draw()};
+  }
+  function quote(p){
+    var q=C.quote;
+    p.innerHTML='<section class="card"><h2>Quote section</h2><label>Line 1</label><input id="q1" value="'+esc(q.line1)+'"><label>Line 2 (highlighted)</label><input id="q2" value="'+esc(q.line2)+'"><label>Sub line</label><input id="q3" value="'+esc(q.sub)+'"><label>Author</label><input id="q4" value="'+esc(q.author)+'"><div style="margin-top:14px"><button class="pri" id="add" type="button">Save quote</button></div></section>';
+    $('#add').onclick=function(){C.quote={line1:v('q1'),line2:v('q2'),sub:v('q3'),author:v('q4')};status('Quote updated. Remember to download content.json.')};
+  }
+  draw();load();
+})();
+</script>
+</body>
+</html>
