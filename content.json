@@ -1,0 +1,339 @@
+{
+ "projectsIntro": "Every screen is shown below. Click any screenshot to view it full size.",
+ "skills": [
+  {
+   "title": "Web",
+   "items": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "PHP",
+    "Laravel",
+    "Bootstrap",
+    "Responsive design"
+   ]
+  },
+  {
+   "title": "Databases",
+   "items": [
+    "MySQL",
+    "Database management",
+    "CRUD operations"
+   ]
+  },
+  {
+   "title": "Programming",
+   "items": [
+    "C++",
+    "Python",
+    "OOP",
+    "Data structures",
+    "Algorithms"
+   ]
+  },
+  {
+   "title": "AI and data",
+   "items": [
+    "Machine learning",
+    "Pandas",
+    "Jupyter",
+    "Google Colab"
+   ]
+  },
+  {
+   "title": "Tools",
+   "items": [
+    "Git",
+    "GitHub",
+    "XAMPP",
+    "VS Code"
+   ]
+  },
+  {
+   "title": "Working style",
+   "items": [
+    "Problem solving",
+    "Team collaboration",
+    "Quick learner"
+   ]
+  }
+ ],
+ "projects": [
+  {
+   "title": "Arena Reserve",
+   "label": "Final Year Project",
+   "desc": "A centralized sports ground booking and online match organization platform. Players book indoor and outdoor grounds and organise matches online, while owners and admins manage everything behind the scenes.",
+   "features": [
+    "Player, Owner and Admin roles",
+    "Booking management",
+    "Online challenges and scores",
+    "AI integration"
+   ],
+   "tech": [
+    "PHP",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Database"
+   ],
+   "links": [
+    {
+     "text": "GitHub repo",
+     "url": "https://github.com/abdullah05-05/ArenaReserve",
+     "primary": false
+    },
+    {
+     "text": "Live website",
+     "url": "https://arenareserve.app",
+     "primary": true
+    }
+   ],
+   "gallery": {
+    "layout": "phones",
+    "images": [
+     {
+      "src": "img/arena-hero.jpg",
+      "alt": "Arena Reserve landing page",
+      "caption": "Landing"
+     },
+     {
+      "src": "img/arena-grounds.jpg",
+      "alt": "Arena Reserve ground search and listing",
+      "caption": "Find grounds"
+     },
+     {
+      "src": "img/arena-payment.jpg",
+      "alt": "Arena Reserve payment summary",
+      "caption": "Payment"
+     },
+     {
+      "src": "img/arena-leaderboard.jpg",
+      "alt": "Arena Reserve player leaderboard",
+      "caption": "Leaderboard"
+     },
+     {
+      "src": "img/arena-challenge.jpg",
+      "alt": "Arena Reserve challenge a team screen",
+      "caption": "Challenge a team"
+     }
+    ]
+   },
+   "illustration": ""
+  },
+  {
+   "title": "Chandia Motors",
+   "label": "Web application",
+   "desc": "A car dealership management website. Customers browse and search vehicles and use a cart, while the admin panel handles vehicles, sales, customers and feedback.",
+   "features": [
+    "Car listings and search",
+    "Shopping cart",
+    "Admin dashboard",
+    "Sales management"
+   ],
+   "tech": [
+    "PHP",
+    "MySQL",
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": [
+    {
+     "text": "GitHub profile",
+     "url": "https://github.com/abdullah05-05",
+     "primary": false
+    }
+   ],
+   "gallery": {
+    "layout": "wides",
+    "images": [
+     {
+      "src": "img/chandia-home.jpg",
+      "alt": "Chandia Motors home page",
+      "caption": "Home"
+     },
+     {
+      "src": "img/chandia-products.jpg",
+      "alt": "Chandia Motors all vehicles page with search",
+      "caption": "Vehicles and search"
+     },
+     {
+      "src": "img/chandia-cart.jpg",
+      "alt": "Chandia Motors shopping cart",
+      "caption": "Shopping cart"
+     },
+     {
+      "src": "img/chandia-dashboard.jpg",
+      "alt": "Chandia Motors admin dashboard",
+      "caption": "Admin dashboard"
+     },
+     {
+      "src": "img/chandia-vehicles-admin.jpg",
+      "alt": "Chandia Motors admin vehicle management",
+      "caption": "Vehicle management"
+     },
+     {
+      "src": "img/chandia-sales.jpg",
+      "alt": "Chandia Motors admin sales management",
+      "caption": "Sales management"
+     },
+     {
+      "src": "img/chandia-feedback.jpg",
+      "alt": "Chandia Motors admin feedback and reviews",
+      "caption": "Feedback"
+     }
+    ]
+   },
+   "illustration": ""
+  },
+  {
+   "title": "Matrix Engine",
+   "label": "Educational web app",
+   "desc": "An educational web application for Data Structures and Algorithms, designed to help students understand programming concepts through matrix operations in the browser.",
+   "features": [],
+   "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "DSA"
+   ],
+   "links": [
+    {
+     "text": "GitHub profile",
+     "url": "https://github.com/abdullah05-05",
+     "primary": false
+    }
+   ],
+   "gallery": {
+    "layout": "wides",
+    "images": []
+   },
+   "illustration": "matrix"
+  },
+  {
+   "title": "Telecom Churn Prediction",
+   "label": "AI / ML project",
+   "desc": "A machine learning project that predicts whether telecom customers are likely to leave a service, built on a telecom churn dataset.",
+   "features": [],
+   "tech": [
+    "Python",
+    "Google Colab",
+    "Pandas",
+    "Machine learning"
+   ],
+   "links": [
+    {
+     "text": "GitHub profile",
+     "url": "https://github.com/abdullah05-05",
+     "primary": false
+    }
+   ],
+   "gallery": {
+    "layout": "wides",
+    "images": []
+   },
+   "illustration": "flow"
+  }
+ ],
+ "journey": [
+  {
+   "title": "Education",
+   "items": [
+    {
+     "when": "2020 to 2022",
+     "title": "Government Degree College, DG Khan",
+     "text": "Intermediate (Pre-Medical)"
+    },
+    {
+     "when": "2022 to present",
+     "title": "The University of Lahore",
+     "text": "Bachelor of Science in Computer Science (BSCS)"
+    }
+   ]
+  },
+  {
+   "title": "Experience and learning",
+   "items": [
+    {
+     "when": "2023 to 2025",
+     "title": "Web development projects",
+     "text": "Responsive websites and database-driven apps with CRUD and MySQL."
+    },
+    {
+     "when": "2025 to present",
+     "title": "Web Developer, Arena Reserve",
+     "text": "Final Year Project in a team of three."
+    },
+    {
+     "when": "Jul to Aug 2026",
+     "title": "AI Virtual Internship, DecodeLabs",
+     "text": "Virtual Internship Program in Artificial Intelligence."
+    },
+    {
+     "when": "Nov 2026",
+     "title": "Introduction to AI, Simplilearn SkillUp",
+     "text": "Certificate of completion."
+    },
+    {
+     "when": "2026 to present",
+     "title": "Telecom Churn Prediction",
+     "text": "Machine learning project in Python and Google Colab."
+    }
+   ]
+  }
+ ],
+ "certificates": [
+  {
+   "src": "img/cert-decodelabs.jpg",
+   "alt": "DecodeLabs Virtual Internship in Artificial Intelligence certificate of completion for Shahzaib Khan",
+   "title": "AI Virtual Internship",
+   "text": "DecodeLabs. Virtual Internship Program in Artificial Intelligence, July 12 to August 12, 2026. Issued August 13, 2026."
+  },
+  {
+   "src": "img/cert-simplilearn.jpg",
+   "alt": "Simplilearn SkillUp Introduction to Artificial Intelligence certificate of completion for Shahzaib Khan",
+   "title": "Introduction to Artificial Intelligence",
+   "text": "Simplilearn SkillUp. Certificate of completion, issued 24 November 2026. Certificate code 11074727."
+  }
+ ],
+ "learning": [
+  {
+   "code": "CH",
+   "name": "Code With Harry",
+   "desc": "Programming and web development tutorials"
+  },
+  {
+   "code": "AC",
+   "name": "Apna College",
+   "desc": "Programming and data structures"
+  },
+  {
+   "code": "NA",
+   "name": "Neso Academy",
+   "desc": "Computer science fundamentals"
+  },
+  {
+   "code": "GS",
+   "name": "Gate Smashers",
+   "desc": "Core CS subjects like databases and operating systems"
+  }
+ ],
+ "quote": {
+  "line1": "Dream. Build.",
+  "line2": "Learn. Repeat.",
+  "sub": "Turning ideas into real-world digital experiences.",
+  "author": "Shahzaib Khan"
+ },
+ "poems": [
+  {
+   "ur": "خواب دیکھے ہیں تو تعبیر بھی خود لکھوں گا\nہر نئی لائن میں تقدیر بھی خود لکھوں گا",
+   "roman": "Khwab dekhe hain to tabeer bhi khud likhoon ga,\nhar nayi line mein taqdeer bhi khud likhoon ga.",
+   "en": "If I have dreamed, I will write the meaning myself. In every new line of code I will write my own destiny."
+  },
+  {
+   "ur": "کوڈ کی راہ میں ہر بگ بھی سبق دیتا ہے\nگرنے والا ہی تو چلنے کا ہنر لیتا ہے",
+   "roman": "Code ki raah mein har bug bhi sabaq deta hai,\ngirne wala hi to chalne ka hunar leta hai.",
+   "en": "Every bug on the road of code teaches a lesson. Only the one who falls learns the art of walking."
+  }
+ ]
+}
